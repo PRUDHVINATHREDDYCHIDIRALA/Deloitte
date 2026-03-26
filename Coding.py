@@ -43,3 +43,56 @@ def convertFromFormat2(jsonObject):
         })
 
     return result
+
+
+# ✅ Example usage
+if __name__ == "__main__":
+    
+    # Sample input for Format 1
+    format1 = {
+        "deviceID": "D1001",
+        "deviceType": "TemperatureSensor",
+        "timestamp": 1678886400000,
+        "sensors": [
+            {
+                "id": "S1",
+                "readings": [{"value": 23}, {"value": 24}]
+            },
+            {
+                "id": "S2",
+                "readings": [{"value": 30}]
+            }
+        ]
+    }
+
+    # Sample input for Format 2
+    format2 = {
+        "device": {
+            "id": "D2001",
+            "type": "HumiditySensor"
+        },
+        "data": [
+            {
+                "timestamp": "2023-03-15T10:00:00Z",
+                "sensorId": "S10",
+                "value": 45
+            },
+            {
+                "timestamp": "2023-03-15T10:05:00Z",
+                "sensorId": "S11",
+                "value": 50
+            }
+        ]
+    }
+
+    # Run conversions
+    output1 = convertFromFormat1(format1)
+    output2 = convertFromFormat2(format2)
+
+    print("Output from Format 1:")
+    for item in output1:
+        print(item)
+
+    print("\nOutput from Format 2:")
+    for item in output2:
+        print(item)
